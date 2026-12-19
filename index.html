@@ -478,6 +478,10 @@
     windows.forEach(w => w.angry = false);
     statusText.textContent = 'Наряд уехал. Продолжаем качать!';
   }
+  function previewCar(id) {
+    activeCarId = id;
+    updateWalletUI();
+  }
 
   function renderShops() {
     const upgContainer = document.getElementById('upgrades-list');
@@ -500,7 +504,8 @@
       const isSelected = c.id === activeCarId;
       let btnText = isSelected ? 'Выбрана' : (c.owned ? 'Сесть' : '🔥 ' + c.cost);
       let disabled = isSelected || (!c.owned && respect < c.cost);
-      carContainer.innerHTML += `<div class="shop-item"><div class="item-info"><span class="item-name">${c.name}</span><span class="item-desc">${c.desc}</span></div><button class="${isSelected ? 'active' : ''}" ${disabled ? 'disabled' : ''} onclick="buyOrSelectCar(${idx})">${btnText}</button></div>`;
+      let testBtn = (!c.owned && !isSelected) ? `<button class="secondary" onclick="previewCar('${c.id}')">👁 Вид</button>` : '';
+      carContainer.innerHTML += `<div class="shop-item"><div class="item-info"><span class="item-name">${c.name}</span><span class="item-desc">${c.desc}</span></div><div style="display:flex;gap:4px;">${testBtn}<button class="${isSelected ? 'active' : ''}" ${disabled ? 'disabled' : ''} onclick="buyOrSelectCar(${idx})">${btnText}</button></div></div>`;
     });
   }
 
@@ -605,7 +610,7 @@
     const subLvl = upgrades[0].level;
     const ampLvl = upgrades[1].level;
     const shumkaLvl = upgrades[2].level;
-    const activeCar = cars.find(c => c.id === activeCarId);
+    const activeCar = cars.find(c => c.id === activeCarId) || cars[0];
 
     let styleMult = 1.0;
     if (styling[0].owned) styleMult += 0.1;
@@ -701,43 +706,49 @@
     if (anger >= 100) {
       gameOver = true;
       isPlaying = false;
-contestActive = false;
-compBtn.disabled = false;
-clearInterval(beatInterval);
-gameOverScreen.style.display = 'flex';
-return;
-}
-if (!contestActive) {
-if (subBurned) {
-statusText.textContent = '💨 КАТУШКА ПЕРЕГРЕЛАСЬ! Ждём остывания саба...';
-} else if (!isPlaying) {
-statusText.textContent = 'Тишина. Нажми «Включить» и навали басухи!';
-} else if (voltage < 11.8) {
-statusText.textContent = '⚡ ЖЁСТКИЙ ПРОСАД! Прокачай Генератор и Титанат!';
-} else if (anger > 75) {
-statusText.textContent = locationType === 'mall' ? '👮 Охрана ТЦ уже идёт сюда!' : '🤬 Из окон орут: «ВЫРУБАЙ, ППС ВЫЗОВЕМ!»';
-} else if (alarmTimer > 0) {
-statusText.textContent = '🚨 От баса сработала сигналка у соседних машин!';
-} else if (bass > 80) {
-statusText.textContent = '💥 Флекс лобового стекла! Валит на все деньги!';
-} else {
-statusText.textContent = '🎶 Приятный повседнев, аккуратный бас.';
-}
-}
-const angryCount = Math.floor((anger / 100) * windows.length);
-windows.forEach((w, idx) => { w.angry = idx < angryCount; });
-}
-function draw() {
-ctx.save();
-shakeX *= 0.84;
-shakeY *= 0.84;
-const baseSub = 22 + upgrades[0].level * 2;
-subRadius += (baseSub - subRadius) * 0.16;
-ctx.translate(shakeX, shakeY);
-const skyGrad = ctx.createLinearGradient(0, 0, 0, 280);
-if (isNight) {
-skyGrad.addColorStop(0, '#070913');
-skyGrad.addColorStop(1, '#141a30');
+      contestActive = false;
+      compBtn.disabled = false;
+      clearInterval(beatInterval);
+      gameOverScreen.style.display = 'flex';
+      return;
+    }
+
+    if (!contestActive) {
+      if (subBurned) {
+        statusText.textContent = '💨 КАТУШКА ПЕРЕГРЕЛАСЬ! Ждём остывания саба...';
+      } else if (!isPlaying) {
+        statusText.textContent = 'Тишина. Нажми «Включить» и навали басухи!';
+      } else if (voltage < 11.8) {
+        statusText.textContent = '⚡ ЖЁСТКИЙ ПРОСАД! Прокачай Генератор и Титанат!';
+      } else if (anger > 75) {
+        statusText.textContent = locationType === 'mall' ? '👮 Охрана ТЦ уже идёт сюда!' : '🤬 Из окон орут: «ВЫРУБАЙ, ППС ВЫЗОВЕМ!»';
+      } else if (alarmTimer > 0) {
+        statusText.textContent = '🚨 От баса сработала сигналка у соседних машин!';
+      } else if (bass > 80) {
+        statusText.textContent = '💥 Флекс лобового стекла! Валит на все деньги!';
+      } else {
+        statusText.textContent = '🎶 Приятный повседнев, аккуратный бас.';
+      }
+    }
+
+    const angryCount = Math.floor((anger / 100) * windows.length);
+    windows.forEach((w, idx) => { w.angry = idx < angryCount; });
+  }
+
+  function draw() {
+    ctx.save();
+    shakeX *= 0.84;
+    shakeY *= 0.84;
+    const baseSub = 22 + upgrades[0].level * 2;
+    subRadius += (baseSub - subRadius) * 0.16;
+    ctx.translate(shakeX, shakeY);
+
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, 280);
+    if (isNight) {
+      skyGrad.addColorStop(0, '#070913');
+
+
+     skyGrad.addColorStop(1, '#141a30');
 } else {
 skyGrad.addColorStop(0, '#283558');
 skyGrad.addColorStop(1, '#4b5d8a');
@@ -789,7 +800,7 @@ s.alpha -= 0.015;
 if (s.alpha <= 0) {
 smokes.splice(i, 1);
 } else {
-ctx.fillStyle = `rgba(210, 215, 225, ${s.alpha})`;
+ctx.fillStyle = rgba(210, 215, 225, ${s.alpha});
 ctx.beginPath();
 ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
 ctx.fill();
@@ -885,281 +896,239 @@ ctx.stroke();
 }
 });
 }
-  function drawCar() {
-    const car = cars.find(c => c.id === activeCarId) || cars[0];
-    const hasTint = styling[0].owned;
-    const hasAir = styling[1].owned;
-    const cx = 305;
-    const cy = hasAir ? 290 : 281;
-    const carBounce = (subRadius - (22 + upgrades[0].level * 2)) * 0.28;
-
-    ctx.save();
-    ctx.translate(0, carBounce);
-
-    // Неон днища ночью
-    if (isNight) {
-      ctx.save();
-      ctx.shadowColor = car.neon;
-      ctx.shadowBlur = 24;
-      ctx.fillStyle = car.neon;
-      ctx.fillRect(cx + 18, cy + 56, 255, 5);
-      ctx.restore();
-    }
-
-    // Тень под машиной
-    ctx.fillStyle = 'rgba(0,0,0,0.45)';
-    ctx.fillRect(cx + 8, cy + 53, 275, 6);
-
-    // Силуэты кузовов 90-х и 2000-х
-    ctx.fillStyle = car.color;
-    ctx.beginPath();
-    if (car.body === 'vaz07') {
-      ctx.moveTo(cx, cy + 54); ctx.lineTo(cx, cy + 25); ctx.lineTo(cx + 58, cy + 23);
-      ctx.lineTo(cx + 76, cy - 5); ctx.lineTo(cx + 196, cy - 5); ctx.lineTo(cx + 224, cy + 23);
-      ctx.lineTo(cx + 286, cy + 25); ctx.lineTo(cx + 286, cy + 54);
-    } else if (car.body === 'vaz14') {
-      ctx.moveTo(cx, cy + 54); ctx.lineTo(cx, cy + 22); ctx.lineTo(cx + 42, cy - 6);
-      ctx.lineTo(cx + 188, cy - 6); ctx.lineTo(cx + 238, cy + 21); ctx.lineTo(cx + 288, cy + 27);
-      ctx.lineTo(cx + 288, cy + 54);
-    } else if (car.body === 'vaz12') {
-      ctx.moveTo(cx, cy + 54); ctx.lineTo(cx, cy + 22); ctx.lineTo(cx + 48, cy - 7);
-      ctx.lineTo(cx + 192, cy - 7); ctx.lineTo(cx + 244, cy + 21); ctx.lineTo(cx + 290, cy + 26);
-      ctx.lineTo(cx + 290, cy + 54);
-    } else if (car.body === 'priora') {
-      ctx.moveTo(cx, cy + 54); ctx.lineTo(cx, cy + 21); ctx.lineTo(cx + 52, cy + 18);
-      ctx.lineTo(cx + 80, cy - 8); ctx.lineTo(cx + 198, cy - 8); ctx.lineTo(cx + 246, cy + 20);
-      ctx.lineTo(cx + 290, cy + 25); ctx.lineTo(cx + 290, cy + 54);
-    } else if (car.body === 'vectra') {
-      ctx.moveTo(cx + 2, cy + 54); ctx.lineTo(cx, cy + 22); ctx.lineTo(cx + 50, cy + 18);
-      ctx.lineTo(cx + 82, cy - 7); ctx.lineTo(cx + 198, cy - 7); ctx.lineTo(cx + 246, cy + 19);
-      ctx.lineTo(cx + 292, cy + 25); ctx.lineTo(cx + 290, cy + 54);
-    } else if (car.body === 'niva') {
-      ctx.moveTo(cx, cy + 54); ctx.lineTo(cx, cy + 15); ctx.lineTo(cx + 22, cy - 17);
-      ctx.lineTo(cx + 192, cy - 17); ctx.lineTo(cx + 234, cy + 15); ctx.lineTo(cx + 282, cy + 19);
-      ctx.lineTo(cx + 282, cy + 54);
-    } else if (car.body === 'octavia_a4') {
-      ctx.moveTo(cx, cy + 54); ctx.lineTo(cx, cy + 21); ctx.lineTo(cx + 42, cy + 15);
-      ctx.lineTo(cx + 76, cy - 8); ctx.lineTo(cx + 196, cy - 8); ctx.lineTo(cx + 246, cy + 20);
-      ctx.lineTo(cx + 292, cy + 25); ctx.lineTo(cx + 292, cy + 54);
-    } else if (car.body === 'a6c5') {
-      ctx.moveTo(cx + 2, cy + 54); ctx.lineTo(cx + 2, cy + 21); ctx.lineTo(cx + 52, cy + 17);
-      ctx.quadraticCurveTo(cx + 140, cy - 15, cx + 248, cy + 19);
-      ctx.lineTo(cx + 296, cy + 24); ctx.lineTo(cx + 294, cy + 54);
-    } else if (car.body === 'w124') {
-      ctx.moveTo(cx, cy + 54); ctx.lineTo(cx, cy + 23); ctx.lineTo(cx + 58, cy + 21);
-      ctx.lineTo(cx + 78, cy - 7); ctx.lineTo(cx + 200, cy - 7); ctx.lineTo(cx + 232, cy + 21);
-      ctx.lineTo(cx + 296, cy + 23); ctx.lineTo(cx + 296, cy + 54);
-    } else {
-      // BMW E39
-      ctx.moveTo(cx, cy + 54); ctx.lineTo(cx + 2, cy + 20); ctx.lineTo(cx + 54, cy + 17);
-      ctx.lineTo(cx + 80, cy - 8); ctx.lineTo(cx + 200, cy - 8); ctx.lineTo(cx + 244, cy + 19);
-      ctx.lineTo(cx + 296, cy + 24); ctx.lineTo(cx + 294, cy + 54);
-    }
-    ctx.closePath();
-    ctx.fill();
-
-    // Блик на крыше и капоте
-    ctx.fillStyle = 'rgba(255,255,255,0.12)';
-    ctx.fillRect(cx + 82, cy - 6, 112, 3);
-    ctx.fillRect(cx + 235, cy + 21, 52, 3);
-
-    // Фирменная «листва» на W124 или чёрный молдинг на 90-х
-    if (car.body === 'w124') {
-      ctx.fillStyle = '#2b2b2b';
-      ctx.fillRect(cx + 76, cy + 34, 138, 17);
-    } else {
-      ctx.fillStyle = '#111';
-      ctx.fillRect(cx + 78, cy + 33, 134, 4);
-    }
-
-    // Линии дверей и ручки
-    ctx.strokeStyle = 'rgba(0,0,0,0.45)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(cx + 95, cy + 18); ctx.lineTo(cx + 95, cy + 52);
-    ctx.moveTo(cx + 158, cy + 18); ctx.lineTo(cx + 158, cy + 52);
-    ctx.moveTo(cx + 215, cy + 20); ctx.lineTo(cx + 215, cy + 52);
-    ctx.stroke();
-
-    ctx.fillStyle = '#111';
-    ctx.fillRect(cx + 104, cy + 25, 12, 3);
-    if (car.body !== 'niva') {
-      ctx.fillRect(cx + 166, cy + 25, 12, 3);
-    }
-
-    // Остекление
-    ctx.fillStyle = hasTint ? '#040508' : '#1e2b3c';
-    ctx.beginPath();
-    ctx.moveTo(cx + 62, cy - 3);
-    ctx.lineTo(cx + 194, cy - 3);
-    ctx.lineTo(cx + 236, cy + 19);
-    ctx.lineTo(cx + 46, cy + 19);
-    ctx.closePath();
-    ctx.fill();
-
-    // Хромированная окантовка окон для Audi A6 C5
-    if (car.body === 'a6c5') {
-      ctx.strokeStyle = '#eceff1';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-
-    // Центральная стойка окна
-    ctx.fillStyle = '#111';
-    ctx.fillRect(cx + 148, cy - 4, 6, 24);
-
-    // Боковое зеркало (у Vectra B — плавный переход с капота!)
-    ctx.fillStyle = car.color;
-    if (car.body === 'vectra') {
-      ctx.beginPath();
-      ctx.moveTo(cx + 204, cy + 18);
-      ctx.lineTo(cx + 228, cy + 20);
-      ctx.lineTo(cx + 216, cy + 11);
-      ctx.lineTo(cx + 204, cy + 12);
-      ctx.closePath();
-      ctx.fill();
-    } else {
-      ctx.fillRect(cx + 206, cy + 13, 12, 8);
-      ctx.strokeStyle = '#111';
-      ctx.strokeRect(cx + 206, cy + 13, 12, 8);
-    }
-
-    // Спойлеры для Четырки, Двенашки, Приоры и Octavia Tour RS
-    if (car.body === 'vaz14' || car.body === 'vaz12' || car.body === 'priora' || car.body === 'octavia_a4') {
-      ctx.fillStyle = '#111';
-      ctx.fillRect(cx - 4, cy + 14, 16, 4);
-      ctx.fillRect(cx + 2, cy + 17, 4, 5);
-    }
-
-    // Прицел на капоте Mercedes W124 или хром-бамперы ВАЗ-2107
-    if (car.brand === 'merc') {
-      ctx.strokeStyle = '#e0e0e0';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(cx + 288, cy + 23); ctx.lineTo(cx + 288, cy + 15);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(cx + 288, cy + 13, 3.5, 0, Math.PI * 2);
-      ctx.stroke();
-    } else if (car.body === 'vaz07') {
-      ctx.fillStyle = '#cfd8dc';
-      ctx.fillRect(cx - 4, cy + 44, 16, 6);
-      ctx.fillRect(cx + 276, cy + 44, 14, 6);
-    }
-
-    // Пороги и выхлопная труба (двойной выхлоп у E39 и W124)
-    ctx.fillStyle = '#151821';
-    ctx.fillRect(cx + 76, cy + 50, 136, 5);
-    ctx.fillStyle = '#b0bec5';
-    ctx.fillRect(cx - 6, cy + 47, 8, 5);
-    if (car.body === 'e39' || car.body === 'w124') {
-      ctx.fillRect(cx - 6, cy + 41, 8, 4);
-    }
-
-    // Открытый багажник и короб сабвуфера
-    ctx.strokeStyle = car.color;
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.moveTo(cx + 45, cy + 5);
-    ctx.lineTo(cx - 12, cy - 32);
-    ctx.stroke();
-
-    ctx.fillStyle = '#111';
-    ctx.fillRect(cx - 4, cy + 4, 52, 48);
-    ctx.strokeStyle = isNight ? car.neon : '#ff9800';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(cx - 4, cy + 4, 52, 48);
-
-    // Динамик сабвуфера
-    ctx.fillStyle = subBurned ? '#3e2723' : '#1e1e1e';
-    ctx.beginPath();
-    ctx.arc(cx + 22, cy + 28, subRadius * 0.72, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = subBurned ? '#757575' : (isNight ? car.neon : '#ff5722');
-    ctx.lineWidth = 3;
-    ctx.stroke();
-
-    ctx.fillStyle = subBurned ? '#424242' : (isNight ? car.neon : '#ff9800');
-    ctx.beginPath();
-    ctx.arc(cx + 22, cy + 28, subRadius * 0.28, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Колёса
-    drawWheel(cx + 56, 340, false);
-    drawWheel(cx + 234, 340, false);
-
-    // Задний фонарь (у E39 и W124 — оранжевый поворотник 90-х!)
-    ctx.fillStyle = '#ff1744';
-    ctx.fillRect(cx - 2, cy + 25, 9, 12);
-    if (car.body === 'e39' || car.body === 'w124' || car.body === 'vaz07') {
-      ctx.fillStyle = '#ff9100';
-      ctx.fillRect(cx - 2, cy + 25, 9, 4);
-    }
-
-    // Передняя фара + фирменные «ангельские глазки» на BMW E39
-    ctx.fillStyle = voltage < 12.0 ? '#bcaaa4' : '#fff9c4';
-    ctx.fillRect(cx + 282, cy + 25, 13, 9);
-    if (car.body === 'e39') {
-      ctx.strokeStyle = '#ffd54f';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(cx + 286, cy + 29.5, 2.8, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(cx + 292, cy + 29.5, 2.8, 0, Math.PI * 2);
-      ctx.stroke();
-    } else if (car.body === 'w124' || car.body === 'a6c5') {
-      ctx.fillStyle = '#ff9100';
-      ctx.fillRect(cx + 278, cy + 25, 5, 9);
-    }
-
-    // Луч света фар ночью
-    if (isNight) {
-      const beamAlpha = voltage < 12.0 ? 0.22 : 0.58;
-      const beamGrad = ctx.createLinearGradient(cx + 294, cy + 30, cx + 480, cy + 45);
-      beamGrad.addColorStop(0, `rgba(255, 249, 196, ${beamAlpha})`);
-      beamGrad.addColorStop(1, 'rgba(255, 249, 196, 0)');
-      ctx.fillStyle = beamGrad;
-      ctx.beginPath();
-      ctx.moveTo(cx + 294, cy + 25);
-      ctx.lineTo(cx + 480, cy + 5);
-      ctx.lineTo(cx + 480, cy + 75);
-      ctx.lineTo(cx + 294, cy + 35);
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    ctx.restore();
-  }
-
-  function drawDpsCar(dx, dy) {
-    ctx.save();
-    ctx.fillStyle = '#eceff1';
-    ctx.beginPath();
-    ctx.moveTo(dx, dy + 48);
-    ctx.lineTo(dx, dy + 22);
-    ctx.lineTo(dx + 35, dy + 18);
-    ctx.lineTo(dx + 60, dy - 4);
-    ctx.lineTo(dx + 165, dy - 4);
-    ctx.lineTo(dx + 195, dy + 18);
-    ctx.lineTo(dx + 230, dy + 22);
-    ctx.lineTo(dx + 230, dy + 48);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = '#1565c0';
-    ctx.fillRect(dx + 5, dy + 26, 220, 10);
-    ctx.fillStyle = '#1565c0';
-    ctx.font = 'bold 11px sans-serif';
-    ctx.fillText('ДПС', dx + 100, dy + 22);
-
-    const flash = Math.floor(Date.now() / 140) % 2 === 0;
-    ctx.fillStyle = flash ? '#ff1744' : '#2979ff';
-    ctx.fillRect(dx + 95, dy - 11, 35, 7);
-
-    ctx.save();
-    ctx.globalAlpha = 0.35;
-    ctx.fillStyle = flash ? '#ff1744' : '#2979ff';
+function drawCar() {
+const car = cars.find(c => c.id === activeCarId) || cars[0];
+const id = car.id;
+const hasTint = styling[0].owned;
+const hasAir = styling[1].owned;
+const cx = 300;
+const cy = hasAir ? 290 : 280;
+const carBounce = (subRadius - (22 + upgrades[0].level * 2)) * 0.28;
+ctx.save();
+ctx.translate(0, carBounce);
+if (isNight) {
+ctx.save();
+ctx.shadowColor = car.neon;
+ctx.shadowBlur = 24;
+ctx.fillStyle = car.neon;
+ctx.fillRect(cx + 18, cy + 56, 260, 5);
+ctx.restore();
+}
+ctx.fillStyle = 'rgba(0,0,0,0.45)';
+ctx.fillRect(cx + 6, cy + 53, 282, 6);
+ctx.fillStyle = car.color;
+ctx.beginPath();
+if (id === 'vaz2107') {
+ctx.moveTo(cx, cy + 54); ctx.lineTo(cx, cy + 24); ctx.lineTo(cx + 62, cy + 24);
+ctx.lineTo(cx + 76, cy - 6); ctx.lineTo(cx + 198, cy - 6); ctx.lineTo(cx + 220, cy + 24);
+ctx.lineTo(cx + 288, cy + 25); ctx.lineTo(cx + 288, cy + 54);
+} else if (id === 'vaz2114' || id === 'vaz2112') {
+ctx.moveTo(cx + 6, cy + 54); ctx.lineTo(cx, cy + 20); ctx.lineTo(cx + 38, cy - 8);
+ctx.lineTo(cx + 186, cy - 8); ctx.lineTo(cx + 242, cy + 21); ctx.lineTo(cx + 292, cy + 28);
+ctx.lineTo(cx + 290, cy + 54);
+} else if (id === 'priora') {
+ctx.moveTo(cx, cy + 54); ctx.lineTo(cx + 2, cy + 20); ctx.lineTo(cx + 50, cy + 16);
+ctx.lineTo(cx + 80, cy - 9); ctx.lineTo(cx + 198, cy - 9); ctx.lineTo(cx + 248, cy + 20);
+ctx.lineTo(cx + 294, cy + 26); ctx.lineTo(cx + 292, cy + 54);
+} else if (id === 'opel') {
+ctx.moveTo(cx + 4, cy + 54); ctx.lineTo(cx, cy + 21); ctx.lineTo(cx + 48, cy + 16);
+ctx.lineTo(cx + 82, cy - 8); ctx.lineTo(cx + 200, cy - 8); ctx.lineTo(cx + 250, cy + 19);
+ctx.lineTo(cx + 296, cy + 26); ctx.lineTo(cx + 292, cy + 54);
+} else if (id === 'niva') {
+ctx.moveTo(cx + 4, cy + 54); ctx.lineTo(cx, cy + 14); ctx.lineTo(cx + 20, cy - 18);
+ctx.lineTo(cx + 190, cy - 18); ctx.lineTo(cx + 232, cy + 14); ctx.lineTo(cx + 282, cy + 18);
+ctx.lineTo(cx + 282, cy + 54);
+} else if (id === 'skoda') {
+ctx.moveTo(cx, cy + 54); ctx.lineTo(cx + 2, cy + 19); ctx.lineTo(cx + 40, cy + 13);
+ctx.lineTo(cx + 76, cy - 9); ctx.lineTo(cx + 198, cy - 9); ctx.lineTo(cx + 250, cy + 19);
+ctx.lineTo(cx + 296, cy + 25); ctx.lineTo(cx + 294, cy + 54);
+} else if (id === 'audi') {
+ctx.moveTo(cx + 2, cy + 54); ctx.lineTo(cx + 2, cy + 20); ctx.lineTo(cx + 52, cy + 16);
+ctx.quadraticCurveTo(cx + 142, cy - 18, cx + 252, cy + 19);
+ctx.lineTo(cx + 300, cy + 25); ctx.lineTo(cx + 296, cy + 54);
+} else if (id === 'w124') {
+ctx.moveTo(cx, cy + 54); ctx.lineTo(cx, cy + 22); ctx.lineTo(cx + 60, cy + 21);
+ctx.lineTo(cx + 78, cy - 8); ctx.lineTo(cx + 202, cy - 8); ctx.lineTo(cx + 230, cy + 20);
+ctx.lineTo(cx + 302, cy + 22); ctx.lineTo(cx + 302, cy + 54);
+} else {
+ctx.moveTo(cx, cy + 54); ctx.lineTo(cx + 2, cy + 19); ctx.lineTo(cx + 54, cy + 16);
+ctx.lineTo(cx + 80, cy - 9); ctx.lineTo(cx + 202, cy - 9); ctx.lineTo(cx + 246, cy + 18);
+ctx.lineTo(cx + 302, cy + 25); ctx.lineTo(cx + 298, cy + 54);
+}
+ctx.closePath();
+ctx.fill();
+ctx.fillStyle = 'rgba(255,255,255,0.14)';
+ctx.fillRect(cx + 82, cy - 7, 114, 3);
+if (id === 'w124') {
+ctx.fillStyle = '#30343f';
+ctx.fillRect(cx + 76, cy + 33, 144, 18);
+ctx.fillStyle = '#cfd8dc';
+ctx.fillRect(cx + 76, cy + 33, 144, 2);
+} else {
+ctx.fillStyle = '#111';
+ctx.fillRect(cx + 78, cy + 32, 140, 4);
+}
+if (id === 'bmw') {
+ctx.fillStyle = '#111';
+ctx.fillRect(cx + 228, cy + 27, 10, 5);
+ctx.fillStyle = '#cfd8dc';
+ctx.fillRect(cx + 230, cy + 28, 6, 3);
+}
+ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+ctx.lineWidth = 1.5;
+ctx.beginPath();
+ctx.moveTo(cx + 96, cy + 18); ctx.lineTo(cx + 96, cy + 52);
+ctx.moveTo(cx + 160, cy + 18); ctx.lineTo(cx + 160, cy + 52);
+ctx.moveTo(cx + 218, cy + 20); ctx.lineTo(cx + 218, cy + 52);
+ctx.stroke();
+ctx.fillStyle = '#111';
+ctx.fillRect(cx + 106, cy + 25, 13, 3);
+if (id !== 'niva') ctx.fillRect(cx + 168, cy + 25, 13, 3);
+ctx.fillStyle = hasTint ? '#040508' : '#1e2b3c';
+ctx.beginPath();
+if (id === 'audi') {
+ctx.moveTo(cx + 60, cy + 18);
+ctx.quadraticCurveTo(cx + 142, cy - 13, cx + 238, cy + 18);
+ctx.closePath();
+} else {
+ctx.moveTo(cx + 62, cy - 4);
+ctx.lineTo(cx + 196, cy - 4);
+ctx.lineTo(cx + 238, cy + 19);
+ctx.lineTo(cx + 46, cy + 19);
+ctx.closePath();
+}
+ctx.fill();
+if (id === 'audi') {
+ctx.strokeStyle = '#eceff1';
+ctx.lineWidth = 1.5;
+ctx.stroke();
+}
+ctx.fillStyle = '#111';
+ctx.fillRect(cx + 150, cy - 5, 6, 24);
+ctx.fillStyle = car.color;
+if (id === 'opel') {
+ctx.beginPath();
+ctx.moveTo(cx + 206, cy + 18); ctx.lineTo(cx + 232, cy + 20);
+ctx.lineTo(cx + 218, cy + 10); ctx.lineTo(cx + 206, cy + 12);
+ctx.closePath();
+ctx.fill();
+} else {
+ctx.fillRect(cx + 208, cy + 13, 12, 8);
+ctx.strokeStyle = '#111';
+ctx.strokeRect(cx + 208, cy + 13, 12, 8);
+}
+if (id === 'vaz2114' || id === 'vaz2112' || id === 'priora' || id === 'skoda') {
+ctx.fillStyle = '#111';
+ctx.fillRect(cx - 5, cy + 12, 18, 4);
+ctx.fillRect(cx + 2, cy + 15, 4, 6);
+}
+if (id === 'w124') {
+ctx.strokeStyle = '#eceff1';
+ctx.lineWidth = 1.5;
+ctx.beginPath();
+ctx.moveTo(cx + 294, cy + 22); ctx.lineTo(cx + 294, cy + 13);
+ctx.stroke();
+ctx.beginPath();
+ctx.arc(cx + 294, cy + 11, 3.8, 0, Math.PI * 2);
+ctx.stroke();
+} else if (id === 'vaz2107') {
+ctx.fillStyle = '#cfd8dc';
+ctx.fillRect(cx - 5, cy + 43, 18, 7);
+ctx.fillRect(cx + 278, cy + 43, 16, 7);
+}
+ctx.fillStyle = '#151821';
+ctx.fillRect(cx + 76, cy + 50, 142, 5);
+ctx.fillStyle = '#cfd8dc';
+ctx.fillRect(cx - 7, cy + 47, 9, 5);
+if (id === 'bmw' || id === 'w124' || id === 'audi') {
+ctx.fillRect(cx - 7, cy + 41, 9, 4);
+}
+ctx.strokeStyle = car.color;
+ctx.lineWidth = 5;
+ctx.beginPath();
+ctx.moveTo(cx + 45, cy + 5);
+ctx.lineTo(cx - 12, cy - 32);
+ctx.stroke();
+ctx.fillStyle = '#111';
+ctx.fillRect(cx - 4, cy + 4, 52, 48);
+ctx.strokeStyle = isNight ? car.neon : '#ff9800';
+ctx.lineWidth = 2;
+ctx.strokeRect(cx - 4, cy + 4, 52, 48);
+ctx.fillStyle = subBurned ? '#3e2723' : '#1e1e1e';
+ctx.beginPath();
+ctx.arc(cx + 22, cy + 28, subRadius * 0.72, 0, Math.PI * 2);
+ctx.fill();
+ctx.strokeStyle = subBurned ? '#757575' : (isNight ? car.neon : '#ff5722');
+ctx.lineWidth = 3;
+ctx.stroke();
+ctx.fillStyle = subBurned ? '#424242' : (isNight ? car.neon : '#ff9800');
+ctx.beginPath();
+ctx.arc(cx + 22, cy + 28, subRadius * 0.28, 0, Math.PI * 2);
+ctx.fill();
+drawWheel(cx + 58, 340, false);
+drawWheel(cx + 238, 340, false);
+ctx.fillStyle = '#ff1744';
+ctx.fillRect(cx - 2, cy + 25, 10, 12);
+if (id === 'bmw' || id === 'w124' || id === 'vaz2107' || id === 'opel') {
+ctx.fillStyle = '#ff9100';
+ctx.fillRect(cx - 2, cy + 25, 10, 4);
+}
+ctx.fillStyle = voltage < 12.0 ? '#bcaaa4' : '#fff9c4';
+ctx.fillRect(cx + 286, cy + 25, 14, 9);
+if (id === 'bmw') {
+ctx.strokeStyle = '#ffd54f';
+ctx.lineWidth = 1.5;
+ctx.beginPath();
+ctx.arc(cx + 290, cy + 29.5, 3, 0, Math.PI * 2);
+ctx.stroke();
+ctx.beginPath();
+ctx.arc(cx + 297, cy + 29.5, 3, 0, Math.PI * 2);
+ctx.stroke();
+} else if (id === 'w124' || id === 'audi' || id === 'opel') {
+ctx.fillStyle = '#ff9100';
+ctx.fillRect(cx + 281, cy + 25, 5, 9);
+}
+if (isNight) {
+const beamAlpha = voltage < 12.0 ? 0.22 : 0.58;
+const beamGrad = ctx.createLinearGradient(cx + 298, cy + 30, cx + 485, cy + 45);
+beamGrad.addColorStop(0, rgba(255, 249, 196, ${beamAlpha}));
+beamGrad.addColorStop(1, 'rgba(255, 249, 196, 0)');
+ctx.fillStyle = beamGrad;
+ctx.beginPath();
+ctx.moveTo(cx + 298, cy + 25);
+ctx.lineTo(cx + 485, cy + 5);
+ctx.lineTo(cx + 485, cy + 75);
+ctx.lineTo(cx + 298, cy + 35);
+ctx.closePath();
+ctx.fill();
+}
+ctx.restore();
+}
+function drawDpsCar(dx, dy) {
+ctx.save();
+ctx.fillStyle = '#eceff1';
+ctx.beginPath();
+ctx.moveTo(dx, dy + 48);
+ctx.lineTo(dx, dy + 22);
+ctx.lineTo(dx + 35, dy + 18);
+ctx.lineTo(dx + 60, dy - 4);
+ctx.lineTo(dx + 165, dy - 4);
+ctx.lineTo(dx + 195, dy + 18);
+ctx.lineTo(dx + 230, dy + 22);
+ctx.lineTo(dx + 230, dy + 48);
+ctx.closePath();
+ctx.fill();
+ctx.fillStyle = '#1565c0';
+ctx.fillRect(dx + 5, dy + 26, 220, 10);
+ctx.fillStyle = '#1565c0';
+ctx.font = 'bold 11px sans-serif';
+ctx.fillText('ДПС', dx + 100, dy + 22);
+const flash = Math.floor(Date.now() / 140) % 2 === 0;
+ctx.fillStyle = flash ? '#ff1744' : '#2979ff';
+ctx.fillRect(dx + 95, dy - 11, 35, 7);
+ctx.save();
+ctx.globalAlpha = 0.35;
+ctx.fillStyle = flash ? '#ff1744' : '#2979ff';
 ctx.beginPath();
 ctx.arc(dx + 112, dy - 8, 38, 0, Math.PI * 2);
 ctx.fill();
