@@ -193,18 +193,19 @@
     { id: 'air', name: 'Пневмоподвеска', desc: 'Кузов ложится на асфальт (+15% к респекту)', cost: 300, owned: false },
     { id: 'rims', name: 'Диски «Торусы» R17', desc: 'Стильные спицы на колёса (+15% к респекту)', cost: 450, owned: false }
   ];
-  let cars = new Array(
-    { id: 'vaz2107', name: 'ВАЗ-2107 «Семёрка»', desc: 'Классика двора с хромом (Респект x1.0)', cost: 0, owned: true, bonus: 1.0, color: '#8e24aa', neon: '#e040fb', body: 'vaz07', brand: 'lada' },
-    { id: 'vaz2114', name: 'ВАЗ-2114 «Четырка»', desc: 'Чёрные молдинги и спойлер (Респект x1.4)', cost: 250, owned: false, bonus: 1.4, color: '#263238', neon: '#ff9800', body: 'vaz14', brand: 'lada' },
-    { id: 'vaz2112', name: 'ВАЗ-2112 «Двенашка»', desc: 'Легенда пацанских дворов (Респект x1.8)', cost: 450, owned: false, bonus: 1.8, color: '#00695c', neon: '#1de9b6', body: 'vaz12', brand: 'lada' },
-    { id: 'priora', name: 'Lada Priora Седан', desc: 'Цвет «Баклажан» (Респект x2.2)', cost: 750, owned: false, bonus: 2.2, color: '#311b92', neon: '#00e5ff', body: 'priora', brand: 'lada' },
-    { id: 'opel', name: 'Opel Vectra B', desc: 'Зеркала прямо из капота (Респект x2.7)', cost: 1150, owned: false, bonus: 2.7, color: '#1565c0', neon: '#40c4ff', body: 'vectra', brand: 'opel' },
-    { id: 'niva', name: 'Lada Niva 4x4', desc: 'Стена из 4 сабов в салоне (Респект x3.2)', cost: 1650, owned: false, bonus: 3.2, color: '#37474f', neon: '#76ff03', body: 'niva', brand: 'lada' },
-    { id: 'skoda', name: 'Skoda Octavia Tour A4', desc: 'Лифтбек 2000-х со спойлером (Респект x3.8)', cost: 2300, owned: false, bonus: 3.8, color: '#2e7d32', neon: '#00e676', body: 'octavia_a4', brand: 'skoda' },
-    { id: 'audi', name: 'Audi A6 C5', desc: 'Легендарный дутый кузов (Респект x4.5)', cost: 3100, owned: false, bonus: 4.5, color: '#b0bec5', neon: '#00b0ff', body: 'a6c5', brand: 'audi' },
-    { id: 'w124', name: 'Mercedes-Benz W124', desc: 'Волчок с прицелом и листвой (Респект x5.4)', cost: 4200, owned: false, bonus: 5.4, color: '#141414', neon: '#ff1744', body: 'w124', brand: 'merc' },
-    { id: 'bmw', name: 'BMW 5-Series E39', desc: 'Ангельские глазки и М-пакет (Респект x6.5)', cost: 5800, owned: false, bonus: 6.5, color: '#0d47a1', neon: '#2979ff', body: 'e39', brand: 'bmw' }
+    let cars = new Array(
+    { id: 'vaz2107', name: 'ВАЗ-2107 «Семёрка»', desc: 'Классика с хром-бамперами (Респект x1.0)', cost: 0, owned: true, bonus: 1.0, color: '#8e24aa', neon: '#e040fb' },
+    { id: 'vaz2114', name: 'ВАЗ-2114 «Четырка»', desc: 'Клиновидный хэтч со спойлером (Респект x1.4)', cost: 250, owned: false, bonus: 1.4, color: '#263238', neon: '#ff9800' },
+    { id: 'vaz2112', name: 'ВАЗ-2112 «Двенашка»', desc: 'Спорт-купе на обвесе (Респект x1.8)', cost: 450, owned: false, bonus: 1.8, color: '#00695c', neon: '#1de9b6' },
+    { id: 'priora', name: 'Lada Priora Седан', desc: 'Округлый седан «Баклажан» (Респект x2.2)', cost: 750, owned: false, bonus: 2.2, color: '#311b92', neon: '#00e5ff' },
+    { id: 'opel', name: 'Opel Vectra B', desc: 'Зеркала прямо из капота (Респект x2.7)', cost: 1150, owned: false, bonus: 2.7, color: '#1565c0', neon: '#40c4ff' },
+    { id: 'niva', name: 'Lada Niva 4x4 Urban', desc: 'Высокий джип со стеной сабов (Респект x3.2)', cost: 1650, owned: false, bonus: 3.2, color: '#37474f', neon: '#76ff03' },
+    { id: 'skoda', name: 'Skoda Octavia Tour A4', desc: 'Длинный лифтбек с крылом RS (Респект x3.8)', cost: 2300, owned: false, bonus: 3.8, color: '#2e7d32', neon: '#00e676' },
+    { id: 'audi', name: 'Audi A6 C5', desc: 'Кузов-дуга с хром-пакетом (Респект x4.5)', cost: 3100, owned: false, bonus: 4.5, color: '#b0bec5', neon: '#00b0ff' },
+    { id: 'w124', name: 'Mercedes-Benz W124', desc: 'Волчок с прицелом и листвой (Респект x5.4)', cost: 4200, owned: false, bonus: 5.4, color: '#141414', neon: '#ff1744' },
+    { id: 'bmw', name: 'BMW 5-Series E39', desc: 'Акулий нос и ангельские глазки (Респект x6.5)', cost: 5800, owned: false, bonus: 6.5, color: '#0d47a1', neon: '#2979ff' }
   );
+
 
   let activeCarId = 'vaz2107';
   let activeEvent = null;
@@ -896,214 +897,228 @@ ctx.stroke();
 }
 });
 }
-function drawCar() {
-const car = cars.find(c => c.id === activeCarId) || cars[0];
-const id = car.id;
-const hasTint = styling[0].owned;
-const hasAir = styling[1].owned;
-const cx = 300;
-const cy = hasAir ? 290 : 280;
-const carBounce = (subRadius - (22 + upgrades[0].level * 2)) * 0.28;
-ctx.save();
-ctx.translate(0, carBounce);
-if (isNight) {
-ctx.save();
-ctx.shadowColor = car.neon;
-ctx.shadowBlur = 24;
-ctx.fillStyle = car.neon;
-ctx.fillRect(cx + 18, cy + 56, 260, 5);
-ctx.restore();
-}
-ctx.fillStyle = 'rgba(0,0,0,0.45)';
-ctx.fillRect(cx + 6, cy + 53, 282, 6);
-ctx.fillStyle = car.color;
-ctx.beginPath();
-if (id === 'vaz2107') {
-ctx.moveTo(cx, cy + 54); ctx.lineTo(cx, cy + 24); ctx.lineTo(cx + 62, cy + 24);
-ctx.lineTo(cx + 76, cy - 6); ctx.lineTo(cx + 198, cy - 6); ctx.lineTo(cx + 220, cy + 24);
-ctx.lineTo(cx + 288, cy + 25); ctx.lineTo(cx + 288, cy + 54);
-} else if (id === 'vaz2114' || id === 'vaz2112') {
-ctx.moveTo(cx + 6, cy + 54); ctx.lineTo(cx, cy + 20); ctx.lineTo(cx + 38, cy - 8);
-ctx.lineTo(cx + 186, cy - 8); ctx.lineTo(cx + 242, cy + 21); ctx.lineTo(cx + 292, cy + 28);
-ctx.lineTo(cx + 290, cy + 54);
-} else if (id === 'priora') {
-ctx.moveTo(cx, cy + 54); ctx.lineTo(cx + 2, cy + 20); ctx.lineTo(cx + 50, cy + 16);
-ctx.lineTo(cx + 80, cy - 9); ctx.lineTo(cx + 198, cy - 9); ctx.lineTo(cx + 248, cy + 20);
-ctx.lineTo(cx + 294, cy + 26); ctx.lineTo(cx + 292, cy + 54);
-} else if (id === 'opel') {
-ctx.moveTo(cx + 4, cy + 54); ctx.lineTo(cx, cy + 21); ctx.lineTo(cx + 48, cy + 16);
-ctx.lineTo(cx + 82, cy - 8); ctx.lineTo(cx + 200, cy - 8); ctx.lineTo(cx + 250, cy + 19);
-ctx.lineTo(cx + 296, cy + 26); ctx.lineTo(cx + 292, cy + 54);
-} else if (id === 'niva') {
-ctx.moveTo(cx + 4, cy + 54); ctx.lineTo(cx, cy + 14); ctx.lineTo(cx + 20, cy - 18);
-ctx.lineTo(cx + 190, cy - 18); ctx.lineTo(cx + 232, cy + 14); ctx.lineTo(cx + 282, cy + 18);
-ctx.lineTo(cx + 282, cy + 54);
-} else if (id === 'skoda') {
-ctx.moveTo(cx, cy + 54); ctx.lineTo(cx + 2, cy + 19); ctx.lineTo(cx + 40, cy + 13);
-ctx.lineTo(cx + 76, cy - 9); ctx.lineTo(cx + 198, cy - 9); ctx.lineTo(cx + 250, cy + 19);
-ctx.lineTo(cx + 296, cy + 25); ctx.lineTo(cx + 294, cy + 54);
-} else if (id === 'audi') {
-ctx.moveTo(cx + 2, cy + 54); ctx.lineTo(cx + 2, cy + 20); ctx.lineTo(cx + 52, cy + 16);
-ctx.quadraticCurveTo(cx + 142, cy - 18, cx + 252, cy + 19);
-ctx.lineTo(cx + 300, cy + 25); ctx.lineTo(cx + 296, cy + 54);
-} else if (id === 'w124') {
-ctx.moveTo(cx, cy + 54); ctx.lineTo(cx, cy + 22); ctx.lineTo(cx + 60, cy + 21);
-ctx.lineTo(cx + 78, cy - 8); ctx.lineTo(cx + 202, cy - 8); ctx.lineTo(cx + 230, cy + 20);
-ctx.lineTo(cx + 302, cy + 22); ctx.lineTo(cx + 302, cy + 54);
-} else {
-ctx.moveTo(cx, cy + 54); ctx.lineTo(cx + 2, cy + 19); ctx.lineTo(cx + 54, cy + 16);
-ctx.lineTo(cx + 80, cy - 9); ctx.lineTo(cx + 202, cy - 9); ctx.lineTo(cx + 246, cy + 18);
-ctx.lineTo(cx + 302, cy + 25); ctx.lineTo(cx + 298, cy + 54);
-}
-ctx.closePath();
-ctx.fill();
-ctx.fillStyle = 'rgba(255,255,255,0.14)';
-ctx.fillRect(cx + 82, cy - 7, 114, 3);
-if (id === 'w124') {
-ctx.fillStyle = '#30343f';
-ctx.fillRect(cx + 76, cy + 33, 144, 18);
-ctx.fillStyle = '#cfd8dc';
-ctx.fillRect(cx + 76, cy + 33, 144, 2);
-} else {
-ctx.fillStyle = '#111';
-ctx.fillRect(cx + 78, cy + 32, 140, 4);
-}
-if (id === 'bmw') {
-ctx.fillStyle = '#111';
-ctx.fillRect(cx + 228, cy + 27, 10, 5);
-ctx.fillStyle = '#cfd8dc';
-ctx.fillRect(cx + 230, cy + 28, 6, 3);
-}
-ctx.strokeStyle = 'rgba(0,0,0,0.5)';
-ctx.lineWidth = 1.5;
-ctx.beginPath();
-ctx.moveTo(cx + 96, cy + 18); ctx.lineTo(cx + 96, cy + 52);
-ctx.moveTo(cx + 160, cy + 18); ctx.lineTo(cx + 160, cy + 52);
-ctx.moveTo(cx + 218, cy + 20); ctx.lineTo(cx + 218, cy + 52);
-ctx.stroke();
-ctx.fillStyle = '#111';
-ctx.fillRect(cx + 106, cy + 25, 13, 3);
-if (id !== 'niva') ctx.fillRect(cx + 168, cy + 25, 13, 3);
-ctx.fillStyle = hasTint ? '#040508' : '#1e2b3c';
-ctx.beginPath();
-if (id === 'audi') {
-ctx.moveTo(cx + 60, cy + 18);
-ctx.quadraticCurveTo(cx + 142, cy - 13, cx + 238, cy + 18);
-ctx.closePath();
-} else {
-ctx.moveTo(cx + 62, cy - 4);
-ctx.lineTo(cx + 196, cy - 4);
-ctx.lineTo(cx + 238, cy + 19);
-ctx.lineTo(cx + 46, cy + 19);
-ctx.closePath();
-}
-ctx.fill();
-if (id === 'audi') {
-ctx.strokeStyle = '#eceff1';
-ctx.lineWidth = 1.5;
-ctx.stroke();
-}
-ctx.fillStyle = '#111';
-ctx.fillRect(cx + 150, cy - 5, 6, 24);
-ctx.fillStyle = car.color;
-if (id === 'opel') {
-ctx.beginPath();
-ctx.moveTo(cx + 206, cy + 18); ctx.lineTo(cx + 232, cy + 20);
-ctx.lineTo(cx + 218, cy + 10); ctx.lineTo(cx + 206, cy + 12);
-ctx.closePath();
-ctx.fill();
-} else {
-ctx.fillRect(cx + 208, cy + 13, 12, 8);
-ctx.strokeStyle = '#111';
-ctx.strokeRect(cx + 208, cy + 13, 12, 8);
-}
-if (id === 'vaz2114' || id === 'vaz2112' || id === 'priora' || id === 'skoda') {
-ctx.fillStyle = '#111';
-ctx.fillRect(cx - 5, cy + 12, 18, 4);
-ctx.fillRect(cx + 2, cy + 15, 4, 6);
-}
-if (id === 'w124') {
-ctx.strokeStyle = '#eceff1';
-ctx.lineWidth = 1.5;
-ctx.beginPath();
-ctx.moveTo(cx + 294, cy + 22); ctx.lineTo(cx + 294, cy + 13);
-ctx.stroke();
-ctx.beginPath();
-ctx.arc(cx + 294, cy + 11, 3.8, 0, Math.PI * 2);
-ctx.stroke();
-} else if (id === 'vaz2107') {
-ctx.fillStyle = '#cfd8dc';
-ctx.fillRect(cx - 5, cy + 43, 18, 7);
-ctx.fillRect(cx + 278, cy + 43, 16, 7);
-}
-ctx.fillStyle = '#151821';
-ctx.fillRect(cx + 76, cy + 50, 142, 5);
-ctx.fillStyle = '#cfd8dc';
-ctx.fillRect(cx - 7, cy + 47, 9, 5);
-if (id === 'bmw' || id === 'w124' || id === 'audi') {
-ctx.fillRect(cx - 7, cy + 41, 9, 4);
-}
-ctx.strokeStyle = car.color;
-ctx.lineWidth = 5;
-ctx.beginPath();
-ctx.moveTo(cx + 45, cy + 5);
-ctx.lineTo(cx - 12, cy - 32);
-ctx.stroke();
-ctx.fillStyle = '#111';
-ctx.fillRect(cx - 4, cy + 4, 52, 48);
-ctx.strokeStyle = isNight ? car.neon : '#ff9800';
-ctx.lineWidth = 2;
-ctx.strokeRect(cx - 4, cy + 4, 52, 48);
-ctx.fillStyle = subBurned ? '#3e2723' : '#1e1e1e';
-ctx.beginPath();
-ctx.arc(cx + 22, cy + 28, subRadius * 0.72, 0, Math.PI * 2);
-ctx.fill();
-ctx.strokeStyle = subBurned ? '#757575' : (isNight ? car.neon : '#ff5722');
-ctx.lineWidth = 3;
-ctx.stroke();
-ctx.fillStyle = subBurned ? '#424242' : (isNight ? car.neon : '#ff9800');
-ctx.beginPath();
-ctx.arc(cx + 22, cy + 28, subRadius * 0.28, 0, Math.PI * 2);
-ctx.fill();
-drawWheel(cx + 58, 340, false);
-drawWheel(cx + 238, 340, false);
-ctx.fillStyle = '#ff1744';
-ctx.fillRect(cx - 2, cy + 25, 10, 12);
-if (id === 'bmw' || id === 'w124' || id === 'vaz2107' || id === 'opel') {
-ctx.fillStyle = '#ff9100';
-ctx.fillRect(cx - 2, cy + 25, 10, 4);
-}
-ctx.fillStyle = voltage < 12.0 ? '#bcaaa4' : '#fff9c4';
-ctx.fillRect(cx + 286, cy + 25, 14, 9);
-if (id === 'bmw') {
-ctx.strokeStyle = '#ffd54f';
-ctx.lineWidth = 1.5;
-ctx.beginPath();
-ctx.arc(cx + 290, cy + 29.5, 3, 0, Math.PI * 2);
-ctx.stroke();
-ctx.beginPath();
-ctx.arc(cx + 297, cy + 29.5, 3, 0, Math.PI * 2);
-ctx.stroke();
-} else if (id === 'w124' || id === 'audi' || id === 'opel') {
-ctx.fillStyle = '#ff9100';
-ctx.fillRect(cx + 281, cy + 25, 5, 9);
-}
-if (isNight) {
-const beamAlpha = voltage < 12.0 ? 0.22 : 0.58;
-const beamGrad = ctx.createLinearGradient(cx + 298, cy + 30, cx + 485, cy + 45);
-beamGrad.addColorStop(0, `rgba(255, 249, 196, ${beamAlpha})`);
-beamGrad.addColorStop(1, 'rgba(255, 249, 196, 0)');
-ctx.fillStyle = beamGrad;
-ctx.beginPath();
-ctx.moveTo(cx + 298, cy + 25);
-ctx.lineTo(cx + 485, cy + 5);
-ctx.lineTo(cx + 485, cy + 75);
-ctx.lineTo(cx + 298, cy + 35);
-ctx.closePath();
-ctx.fill();
-}
-ctx.restore();
-}
+  function drawCar() {
+    const car = cars.find(c => c.id === activeCarId) || cars.at(0);
+    const id = car.id;
+    const hasTint = styling.at(0).owned;
+    const hasAir = styling.at(1).owned;
+    const cx = 295;
+    const cy = hasAir ? 290 : 280;
+    const carBounce = (subRadius - (22 + upgrades.at(0).level * 2)) * 0.28;
+
+    ctx.save();
+    ctx.translate(0, carBounce);
+
+    if (isNight) {
+      ctx.save();
+      ctx.shadowColor = car.neon;
+      ctx.shadowBlur = 24;
+      ctx.fillStyle = car.neon;
+      ctx.fillRect(cx + 18, cy + 56, 265, 5);
+      ctx.restore();
+    }
+
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillRect(cx + 6, cy + 53, 288, 6);
+
+    ctx.fillStyle = car.color;
+    ctx.beginPath();
+    if (id === 'vaz2107') {
+      ctx.moveTo(cx, cy + 54); ctx.lineTo(cx, cy + 23); ctx.lineTo(cx + 65, cy + 23);
+      ctx.lineTo(cx + 72, cy - 8); ctx.lineTo(cx + 205, cy - 8); ctx.lineTo(cx + 215, cy + 23);
+      ctx.lineTo(cx + 292, cy + 24); ctx.lineTo(cx + 292, cy + 54);
+    } else if (id === 'vaz2114') {
+      ctx.moveTo(cx + 15, cy + 54); ctx.lineTo(cx + 8, cy + 16); ctx.lineTo(cx + 32, cy - 9);
+      ctx.lineTo(cx + 182, cy - 9); ctx.lineTo(cx + 238, cy + 20); ctx.lineTo(cx + 294, cy + 28);
+      ctx.lineTo(cx + 290, cy + 54);
+    } else if (id === 'vaz2112') {
+      ctx.moveTo(cx + 10, cy + 54); ctx.lineTo(cx + 4, cy + 22); ctx.lineTo(cx + 55, cy - 9);
+      ctx.lineTo(cx + 188, cy - 9); ctx.lineTo(cx + 244, cy + 20); ctx.lineTo(cx + 296, cy + 27);
+      ctx.lineTo(cx + 292, cy + 54);
+    } else if (id === 'priora') {
+      ctx.moveTo(cx, cy + 54); ctx.lineTo(cx + 2, cy + 18); ctx.lineTo(cx + 52, cy + 15);
+      ctx.lineTo(cx + 82, cy - 10); ctx.lineTo(cx + 198, cy - 10); ctx.lineTo(cx + 250, cy + 20);
+      ctx.lineTo(cx + 296, cy + 27); ctx.lineTo(cx + 292, cy + 54);
+    } else if (id === 'opel') {
+      ctx.moveTo(cx + 4, cy + 54); ctx.lineTo(cx + 2, cy + 21); ctx.lineTo(cx + 44, cy + 15);
+      ctx.quadraticCurveTo(cx + 135, cy - 16, cx + 252, cy + 19);
+      ctx.lineTo(cx + 298, cy + 26); ctx.lineTo(cx + 292, cy + 54);
+    } else if (id === 'niva') {
+      ctx.moveTo(cx + 12, cy + 54); ctx.lineTo(cx + 8, cy + 10); ctx.lineTo(cx + 24, cy - 22);
+      ctx.lineTo(cx + 196, cy - 22); ctx.lineTo(cx + 234, cy + 12); ctx.lineTo(cx + 284, cy + 16);
+      ctx.lineTo(cx + 282, cy + 54);
+    } else if (id === 'skoda') {
+      ctx.moveTo(cx - 6, cy + 54); ctx.lineTo(cx - 4, cy + 18); ctx.lineTo(cx + 42, cy + 12);
+      ctx.lineTo(cx + 76, cy - 10); ctx.lineTo(cx + 202, cy - 10); ctx.lineTo(cx + 254, cy + 19);
+      ctx.lineTo(cx + 302, cy + 25); ctx.lineTo(cx + 298, cy + 54);
+    } else if (id === 'audi') {
+      ctx.moveTo(cx, cy + 54); ctx.lineTo(cx + 2, cy + 21); ctx.lineTo(cx + 50, cy + 17);
+      ctx.quadraticCurveTo(cx + 145, cy - 22, cx + 256, cy + 19);
+      ctx.lineTo(cx + 304, cy + 26); ctx.lineTo(cx + 298, cy + 54);
+    } else if (id === 'w124') {
+      ctx.moveTo(cx - 4, cy + 54); ctx.lineTo(cx - 4, cy + 22); ctx.lineTo(cx + 64, cy + 21);
+      ctx.lineTo(cx + 78, cy - 9); ctx.lineTo(cx + 204, cy - 9); ctx.lineTo(cx + 226, cy + 20);
+      ctx.lineTo(cx + 308, cy + 21); ctx.lineTo(cx + 308, cy + 54);
+    } else {
+      ctx.moveTo(cx, cy + 54); ctx.lineTo(cx + 2, cy + 19); ctx.lineTo(cx + 56, cy + 16);
+      ctx.lineTo(cx + 82, cy - 10); ctx.lineTo(cx + 204, cy - 10); ctx.lineTo(cx + 246, cy + 18);
+      ctx.lineTo(cx + 310, cy + 23); ctx.lineTo(cx + 300, cy + 54);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = hasTint ? '#040508' : '#1e2b3c';
+    ctx.beginPath();
+    if (id === 'vaz2107') {
+      ctx.moveTo(cx + 68, cy + 20); ctx.lineTo(cx + 76, cy - 4);
+      ctx.lineTo(cx + 201, cy - 4); ctx.lineTo(cx + 211, cy + 20);
+    } else if (id === 'vaz2114' || id === 'vaz2112') {
+      ctx.moveTo(cx + 20, cy + 18); ctx.lineTo(cx + 42, cy - 5);
+      ctx.lineTo(cx + 184, cy - 5); ctx.lineTo(cx + 232, cy + 18);
+    } else if (id === 'niva') {
+      ctx.moveTo(cx + 18, cy + 10); ctx.lineTo(cx + 30, cy - 18);
+      ctx.lineTo(cx + 192, cy - 18); ctx.lineTo(cx + 226, cy + 10);
+    } else if (id === 'audi' || id === 'opel') {
+      ctx.moveTo(cx + 54, cy + 17);
+      ctx.quadraticCurveTo(cx + 145, cy - 16, cx + 244, cy + 18);
+    } else {
+      ctx.moveTo(cx + 60, cy + 18); ctx.lineTo(cx + 82, cy - 6);
+      ctx.lineTo(cx + 198, cy - 6); ctx.lineTo(cx + 240, cy + 18);
+    }
+    ctx.closePath();
+    ctx.fill();
+    if (id === 'audi' || id === 'w124') {
+      ctx.strokeStyle = '#eceff1';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = '#111';
+    ctx.fillRect(cx + (id === 'niva' ? 135 : 148), cy - (id === 'niva' ? 19 : 7), 6, id === 'niva' ? 29 : 25);
+
+    if (id === 'w124') {
+      ctx.fillStyle = '#373b47';
+      ctx.fillRect(cx + 76, cy + 33, 148, 19);
+      ctx.fillStyle = '#cfd8dc';
+      ctx.fillRect(cx + 76, cy + 33, 148, 2);
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx + 300, cy + 21); ctx.lineTo(cx + 300, cy + 11);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx + 300, cy + 9, 4, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (id === 'vaz2107') {
+      ctx.fillStyle = '#eceff1';
+      ctx.fillRect(cx - 6, cy + 42, 22, 8);
+      ctx.fillRect(cx + 278, cy + 42, 20, 8);
+    } else if (id === 'bmw') {
+      ctx.fillStyle = '#111';
+      ctx.fillRect(cx + 228, cy + 26, 12, 5);
+      ctx.fillRect(cx + 286, cy + 48, 18, 6);
+    } else if (id === 'niva') {
+      ctx.strokeStyle = '#111';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(cx + 45, cy - 27, 130, 5);
+    }
+
+    if (id === 'skoda') {
+      ctx.fillStyle = '#111';
+      ctx.fillRect(cx - 10, cy + 7, 22, 4);
+      ctx.fillRect(cx - 2, cy + 11, 5, 8);
+    } else if (id === 'vaz2114' || id === 'vaz2112' || id === 'priora') {
+      ctx.fillStyle = '#111';
+      ctx.fillRect(cx + 4, cy - 13, 18, 4);
+    }
+
+    ctx.fillStyle = car.color;
+    if (id === 'opel') {
+      ctx.beginPath();
+      ctx.moveTo(cx + 206, cy + 18); ctx.lineTo(cx + 236, cy + 20);
+      ctx.lineTo(cx + 220, cy + 9); ctx.lineTo(cx + 206, cy + 11);
+      ctx.closePath();
+      ctx.fill();
+    } else if (id !== 'niva') {
+      ctx.fillRect(cx + 208, cy + 12, 13, 8);
+      ctx.strokeStyle = '#111';
+      ctx.strokeRect(cx + 208, cy + 12, 13, 8);
+    }
+
+    ctx.fillStyle = '#111';
+    ctx.fillRect(cx + 106, cy + 25, 13, 3);
+    if (id !== 'niva') ctx.fillRect(cx + 168, cy + 25, 13, 3);
+
+    ctx.strokeStyle = car.color;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(cx + 45, cy + 5);
+    ctx.lineTo(cx - 12, cy - 32);
+    ctx.stroke();
+
+    ctx.fillStyle = '#111';
+    ctx.fillRect(cx - 2, cy + 4, 52, 48);
+    ctx.strokeStyle = isNight ? car.neon : '#ff9800';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(cx - 2, cy + 4, 52, 48);
+
+    ctx.fillStyle = subBurned ? '#3e2723' : '#1e1e1e';
+    ctx.beginPath();
+    ctx.arc(cx + 24, cy + 28, subRadius * 0.72, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = subBurned ? '#757575' : (isNight ? car.neon : '#ff5722');
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = subBurned ? '#424242' : (isNight ? car.neon : '#ff9800');
+    ctx.beginPath();
+    ctx.arc(cx + 24, cy + 28, subRadius * 0.28, 0, Math.PI * 2);
+    ctx.fill();
+
+    drawWheel(cx + 62, 340, false);
+    drawWheel(cx + 242, 340, false);
+
+    ctx.fillStyle = '#ff1744';
+    ctx.fillRect(cx, cy + 24, 10, 12);
+    if (id === 'bmw' || id === 'w124' || id === 'vaz2107' || id === 'opel') {
+      ctx.fillStyle = '#ff9100';
+      ctx.fillRect(cx, cy + 24, 10, 4);
+    }
+
+    ctx.fillStyle = voltage < 12.0 ? '#bcaaa4' : '#fff9c4';
+    ctx.fillRect(cx + 290, cy + 24, 14, 9);
+    if (id === 'bmw') {
+      ctx.strokeStyle = '#ffd54f';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx + 294, cy + 28.5, 3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx + 301, cy + 28.5, 3, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (id === 'w124' || id === 'audi' || id === 'opel') {
+      ctx.fillStyle = '#ff9100';
+      ctx.fillRect(cx + 285, cy + 24, 5, 9);
+    }
+
+    if (isNight) {
+      const beamAlpha = voltage < 12.0 ? 0.22 : 0.58;
+      const beamGrad = ctx.createLinearGradient(cx + 304, cy + 30, cx + 490, cy + 45);
+      beamGrad.addColorStop(0, `rgba(255, 249, 196, ${beamAlpha})`);
+      beamGrad.addColorStop(1, 'rgba(255, 249, 196, 0)');
+      ctx.fillStyle = beamGrad;
+      ctx.beginPath();
+      ctx.moveTo(cx + 304, cy + 24);
+      ctx.lineTo(cx + 490, cy + 5);
+      ctx.lineTo(cx + 490, cy + 75);
+      ctx.lineTo(cx + 304, cy + 34);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
 function drawDpsCar(dx, dy) {
 ctx.save();
 ctx.fillStyle = '#eceff1';
