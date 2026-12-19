@@ -800,7 +800,7 @@ s.alpha -= 0.015;
 if (s.alpha <= 0) {
 smokes.splice(i, 1);
 } else {
-ctx.fillStyle = rgba(210, 215, 225, ${s.alpha});
+ctx.fillStyle = `rgba(210, 215, 225, ${s.alpha})`;
 ctx.beginPath();
 ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
 ctx.fill();
@@ -1091,7 +1091,7 @@ ctx.fillRect(cx + 281, cy + 25, 5, 9);
 if (isNight) {
 const beamAlpha = voltage < 12.0 ? 0.22 : 0.58;
 const beamGrad = ctx.createLinearGradient(cx + 298, cy + 30, cx + 485, cy + 45);
-beamGrad.addColorStop(0, rgba(255, 249, 196, ${beamAlpha}));
+beamGrad.addColorStop(0, `rgba(255, 249, 196, ${beamAlpha})`);
 beamGrad.addColorStop(1, 'rgba(255, 249, 196, 0)');
 ctx.fillStyle = beamGrad;
 ctx.beginPath();
