@@ -323,13 +323,12 @@
   }
 
   let audioCtx, beatInterval;
-  const trackConfigs = {
-    phonk: { bpm: 450, baseFreq: 135, endFreq: 34, type: 'sawtooth', pattern:, melody: [523, 0, 622, 0, 587, 523, 0, 392] },
-    club: { bpm: 410, baseFreq: 150, endFreq: 42, type: 'sine', pattern:, melody: [440, 523, 659, 523, 440, 587, 659, 784] },
-    kavkaz: { bpm: 510, baseFreq: 120, endFreq: 36, type: 'triangle', pattern:, melody: [587, 622, 0, 698, 622, 587, 523, 0] },
-    lowbass: { bpm: 600, baseFreq: 85, endFreq: 26, type: 'sine', pattern:, melody: [220, 0, 0, 261, 196, 0, 0, 0] }
+   const trackConfigs = {
+    phonk: { bpm: 450, baseFreq: 135, endFreq: 34, type: 'sawtooth', pattern: new Array(1, 0, 1, 0, 1, 1, 0, 1), melody: [523, 0, 622, 0, 587, 523, 0, 392] },
+    club: { bpm: 410, baseFreq: 150, endFreq: 42, type: 'sine', pattern: new Array(1, 0, 1, 0, 1, 0, 1, 0), melody: [440, 523, 659, 523, 440, 587, 659, 784] },
+    kavkaz: { bpm: 510, baseFreq: 120, endFreq: 36, type: 'triangle', pattern: new Array(1, 1, 0, 1, 0, 1, 1, 0), melody: [587, 622, 0, 698, 622, 587, 523, 0] },
+    lowbass: { bpm: 600, baseFreq: 85, endFreq: 26, type: 'sine', pattern: new Array(1, 0, 0, 1, 1, 0, 0, 0), melody: [220, 0, 0, 261, 196, 0, 0, 0] }
   };
-
   function initAudio() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
