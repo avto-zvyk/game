@@ -394,7 +394,8 @@ upgContainer.innerHTML = '';
 upgrades.forEach((u, idx) => {
 const cost = u.baseCost * u.level;
 const isMax = u.level >= u.max;
-upgContainer.innerHTML += <div class="shop-item"> <div class="item-info"> <span class="item-name">${u.name} (${u.level}/${u.max})</span> <span class="item-desc">${u.desc}</span> </div> <button ${isMax || respect < cost ? 'disabled' : ''} onclick="buyUpgrade(${idx})"> ${isMax ? 'МАКС' : '🔥 ' + cost} </button> </div>;
+upgContainer.innerHTML += `<div class="shop-item"> <div class="item-info"> <span class="item-name">${u.name} (${u.level}/${u.max})</span> <span class="item-desc">${u.desc}</span> </div> <button ${isMax || respect < cost ? 'disabled' : ''} onclick="buyUpgrade(${idx})"> ${isMax ? 'МАКС' : '🔥 ' + cost} </button> 
+</div>`;
 });
 const carContainer = document.getElementById('cars-list');
 carContainer.innerHTML = '';
@@ -402,7 +403,7 @@ cars.forEach((c, idx) => {
 const isSelected = c.id === activeCarId;
 let btnText = isSelected ? 'Выбрана' : (c.owned ? 'Сесть' : '🔥 ' + c.cost);
 let disabled = isSelected || (!c.owned && respect < c.cost);
-carContainer.innerHTML += <div class="shop-item"> <div class="item-info"> <span class="item-name">${c.name}</span> <span class="item-desc">${c.desc}</span> </div> <button class="${isSelected ? 'active' : ''}" ${disabled ? 'disabled' : ''} onclick="buyOrSelectCar(${idx})"> ${btnText} </button> </div>;
+carContainer.innerHTML += `<div class="shop-item"> <div class="item-info"> <span class="item-name">${c.name}</span> <span class="item-desc">${c.desc}</span> </div> <button class="${isSelected ? 'active' : ''}" ${disabled ? 'disabled' : ''} onclick="buyOrSelectCar(${idx})"> ${btnText} </button> </div>`;
 });
 }
 function buyUpgrade(idx) {
@@ -464,7 +465,7 @@ dpsCar.fined = true;
 const fine = Math.min(Math.floor(respect), 80);
 respect -= fine;
 anger = Math.min(95, anger + 25);
-eventBanner.textContent = 💸 ШТРАФ ОТ ДПС! (-${fine} 🔥, +25% гнева);
+eventBanner.textContent = `💸 ШТРАФ ОТ ДПС! (-${fine} 🔥, +25% гнева)`;
 saveProgress();
 updateWalletUI();
 }
